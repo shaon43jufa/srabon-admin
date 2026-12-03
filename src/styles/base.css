@@ -1,0 +1,101 @@
+/* Monsoon night, calm and dense. Marigold is only for "needs you now". */
+:root {
+  --night: #0e1626;
+  --night-2: #121c2f;
+  --storm: #1b2a44;
+  --line: rgba(237, 230, 216, 0.09);
+  --line-2: rgba(237, 230, 216, 0.16);
+  --cream: #ede6d8;
+  --cream-2: rgba(237, 230, 216, 0.72);
+  --muted: rgba(237, 230, 216, 0.5);
+  --rain: #7fa6c9;
+  --marigold: #ff7a1f;
+  --danger: #ff6b5e;
+  --ok: #9fcf9a;
+
+  --serif: "Fraunces Variable", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 10px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--night);
+  color: var(--cream);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+::selection { background: rgba(127, 166, 201, 0.35); }
+:focus-visible { outline: 2px solid var(--rain); outline-offset: 2px; }
+
+/* type */
+.title { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
+.title em { font-style: italic; color: var(--cream-2); }
+.label { font: 600 10.5px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--rain); }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.muted { color: var(--muted); }
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* surfaces */
+.panel { background: var(--night-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.panel-pad { padding: 20px 22px; }
+.stack > * + * { margin-top: var(--gap, 14px); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+/* controls */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--cream);
+  font: 600 11px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  text-decoration: none; transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.btn:hover { border-color: var(--cream-2); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.primary { background: var(--cream); color: var(--night); border-color: var(--cream); }
+.btn.primary:hover { background: #fff; }
+.btn.hot { background: var(--marigold); border-color: var(--marigold); color: #1a0f05; }
+.btn.danger { color: var(--danger); border-color: rgba(255, 107, 94, 0.4); }
+.btn.small { height: 28px; padding: 0 11px; font-size: 10px; }
+
+.field { display: block; }
+.field > .label { display: block; margin-bottom: 6px; }
+.input, .textarea, .select {
+  width: 100%; background: var(--night); color: var(--cream); border: 1px solid var(--line-2);
+  border-radius: 8px; padding: 9px 11px; font: 14px/1.45 var(--sans);
+  transition: border-color 0.2s var(--ease);
+}
+.input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--rain); }
+.textarea { resize: vertical; min-height: 110px; }
+.textarea.mono { font: 13px/1.55 var(--mono); }
+.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.check input { accent-color: var(--rain); width: 16px; height: 16px; }
+.error { color: var(--danger); font-size: 13px; }
+.note { color: var(--ok); font-size: 13px; }
+
+/* tables */
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; padding: 0 14px 10px; }
+.table td { padding: 13px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.table tr.link { cursor: pointer; transition: background 0.2s var(--ease); }
+.table tr.link:hover td { background: rgba(127, 166, 201, 0.06); }
+
+/* tabs */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab {
+  padding: 7px 12px; border-radius: 999px; border: 1px solid transparent; background: none; color: var(--muted);
+  font: 600 10.5px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.tab:hover { color: var(--cream); }
+.tab.on { color: var(--cream); border-color: var(--line-2); background: var(--storm); }
+.tab .n { margin-left: 6px; color: var(--marigold); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
