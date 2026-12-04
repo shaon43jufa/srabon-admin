@@ -9,6 +9,7 @@ const route = useRoute();
 const router = useRouter();
 const menuOpen = ref(false);
 const newBriefs = ref(0);
+const gallery = ref({ proposals: 0, proposed_shows: 0, proposed_lots: 0, entries_to_review: 0 });
 const djangoAdmin = `${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/django-admin/`;
 
 const showShell = computed(() => session.isStaff && !route.meta.public);
@@ -16,7 +17,9 @@ const showShell = computed(() => session.isStaff && !route.meta.public);
 async function refreshCounts() {
   if (!showShell.value) return;
   try {
-    newBriefs.value = (await api("/v1/admin/today/")).briefs.new;
+    const t = await api("/v1/admin/today/");
+    newBriefs.value = t.briefs.new;
+    gallery.value = t.gallery;
   } catch {
     /* the page itself shows errors */
   }
@@ -32,7 +35,12 @@ async function logout() {
 
 const nav = [
   { group: null, items: [{ to: "/", label: "Today", exact: true }] },
-  { group: "Studio", items: [{ to: "/briefs", label: "Briefs", badge: true }] },
+  { group: "Studio", items: [{ to: "/briefs", label: "Briefs", badge: () => newBriefs.value }] },
+  { group: "Gallery", items: [
+    { to: "/gallery/exhibitions", label: "Exhibitions", badge: () => gallery.value.entries_to_review + gallery.value.proposed_shows },
+    { to: "/gallery/auctions", label: "Auctions", badge: () => gallery.value.proposed_lots },
+    { to: "/gallery/artworks", label: "Artworks" },
+  ] },
   { group: "Content", items: [
     { to: "/content/news", label: "News" },
     { to: "/content/faq", label: "FAQ" },
@@ -57,7 +65,7 @@ function active(item) {
         <span class="word">Srabon</span>
         <span class="label">Admin</span>
         <button class="menu btn small" @click="menuOpen = !menuOpen">
-          {{ menuOpen ? "Close" : "Menu" }}<span v-if="newBriefs && !menuOpen" class="dot" />
+          {{ menuOpen ? "Close" : "Menu" }}<span v-if="(newBriefs || gallery.entries_to_review || gallery.proposals) && !menuOpen" class="dot" />
         </button>
       </div>
       <nav class="nav">
@@ -65,7 +73,7 @@ function active(item) {
           <div v-if="block.group" class="label group">{{ block.group }}</div>
           <RouterLink v-for="item in block.items" :key="item.to" :to="item.to" class="item" :class="{ on: active(item) }">
             {{ item.label }}
-            <span v-if="item.badge && newBriefs" class="badge">{{ newBriefs }}</span>
+            <span v-if="item.badge && item.badge()" class="badge">{{ item.badge() }}</span>
           </RouterLink>
         </div>
         <div class="block">

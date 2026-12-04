@@ -50,6 +50,24 @@ onMounted(async () => {
       </div>
     </section>
 
+    <section v-if="data.gallery" class="stats gallery">
+      <RouterLink to="/gallery/exhibitions" class="stat panel" :class="{ hot: data.gallery.entries_to_review }">
+        <span class="label">Entries to review</span>
+        <span class="num">{{ data.gallery.entries_to_review }}</span>
+        <span class="muted">open-call works waiting</span>
+      </RouterLink>
+      <RouterLink :to="data.gallery.proposed_shows ? '/gallery/exhibitions?tab=proposed' : data.gallery.proposed_lots ? '/gallery/auctions?tab=proposed' : '/gallery/exhibitions'" class="stat panel" :class="{ hot: data.gallery.proposals }">
+        <span class="label">Gallery proposals</span>
+        <span class="num">{{ data.gallery.proposals }}</span>
+        <span class="muted">shows and lots from artists</span>
+      </RouterLink>
+      <RouterLink to="/gallery/auctions?tab=live" class="stat panel">
+        <span class="label">Live auctions</span>
+        <span class="num">{{ data.gallery.live_auctions }}</span>
+        <span class="muted">taking bids now</span>
+      </RouterLink>
+    </section>
+
     <section class="panel">
       <div class="row panel-pad bar">
         <span class="label">Needs you now</span>

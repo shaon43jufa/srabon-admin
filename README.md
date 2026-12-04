@@ -21,10 +21,15 @@ Emails print in the API's terminal instead of being sent, because there's no `EM
 
 ## Sections
 
-- **Today:** new briefs, briefs waiting on the client, and this week's count
+- **Today:** new briefs, briefs waiting on the client, and this week's count; gallery entries to review, proposals and live auctions
 - **Briefs:** filter, search (press `/`), read, set status and notes
   - Reply with Accept, Ask or Decline: the template fills in, you edit it, then send.
   - Sending takes two clicks, or Ctrl + Enter twice.
+- **Gallery:**
+  - Exhibitions: details, dates, cover and music; approve proposals; review entries (accept, not selected, places, private notes); invite judges; the marks sheet; pick the top three; publish results (emails every entrant)
+  - Auctions: prices (locked once people bid), times, approve proposals, add minutes, end now, cancel, the bid log with IPs
+  - Artworks: upload (shown whole, never cropped), the collection and its order
+  - Deleting a show or lot hides it and can be undone (Deleted tab)
 - **Content:** news posts, FAQ, and site settings (booking switch, banner, contact)
 - **Email:** templates (with a preview) and a log of every sent email
 - **System:** the audit log, and a link to Django admin

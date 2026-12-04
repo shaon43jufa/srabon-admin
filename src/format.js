@@ -35,3 +35,23 @@ export function slugify(text) {
   return text.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 }
+
+export function money(amount, currency = "USD") {
+  if (amount === null || amount === undefined || amount === "") return "—";
+  const n = Number(amount);
+  const text = n.toLocaleString("en-US", { maximumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+  return currency === "BDT" ? `৳${text}` : `$${text}`;
+}
+
+/** A form value for the API: datetime-local text → ISO, empty → null. */
+export function fromLocalInput(value) {
+  return value ? new Date(value).toISOString() : null;
+}
+
+const STATE_LABELS = {
+  draft: "Draft", pending: "Proposed", proposed: "Proposed", approved: "Approved", rejected: "Rejected",
+  cancelled: "Cancelled", deleted: "Deleted", upcoming: "Upcoming", open_call: "Open call", judging: "Judging",
+  showing: "Showing", past: "Past", live: "Live", ended: "Ended", accepted: "Accepted", withdrawn: "Withdrawn",
+};
+/** Gallery phases and states in plain words. */
+export const stateLabel = (s) => STATE_LABELS[s] || s;

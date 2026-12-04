@@ -16,4 +16,9 @@ defineProps({ status: String, label: String });
 .asked { color: var(--rain); border-color: rgba(127, 166, 201, 0.5); }
 .accepted { color: var(--night); background: var(--cream); border-color: var(--cream); }
 .declined, .archived { color: var(--muted); }
+/* gallery: marigold = waiting on you, rain = running now */
+.pending, .proposed { color: var(--marigold); border-color: rgba(255, 122, 31, 0.55); }
+.live, .open_call, .judging { color: var(--rain); border-color: rgba(127, 166, 201, 0.5); }
+.showing, .approved { color: var(--night); background: var(--cream); border-color: var(--cream); }
+.past, .ended, .rejected, .cancelled, .deleted, .withdrawn, .draft { color: var(--muted); }
 </style>

@@ -33,8 +33,9 @@ export async function api(path, { method = "GET", body, query } = {}) {
     if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
   }
   const headers = { Accept: "application/json" };
+  const isForm = body instanceof FormData; // file uploads go as multipart
   if (method !== "GET") {
-    headers["Content-Type"] = "application/json";
+    if (!isForm) headers["Content-Type"] = "application/json";
     headers["X-CSRFToken"] = await csrf();
   }
   let response;
@@ -43,7 +44,7 @@ export async function api(path, { method = "GET", body, query } = {}) {
       method,
       headers,
       credentials: "include",
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, null);

@@ -79,6 +79,13 @@ a { color: inherit; }
 .error { color: var(--danger); font-size: 13px; }
 .note { color: var(--ok); font-size: 13px; }
 
+input[type="file"] { font-size: 12.5px; color: var(--muted); max-width: 100%; }
+input[type="file"]::file-selector-button {
+  height: 28px; margin-right: 10px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: transparent; color: var(--cream); font: 600 10px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover { border-color: var(--cream-2); }
+
 /* tables */
 .table { width: 100%; border-collapse: collapse; }
 .table th { text-align: left; padding: 0 14px 10px; }
@@ -95,7 +102,18 @@ a { color: inherit; }
 .tab:hover { color: var(--cream); }
 .tab.on { color: var(--cream); border-color: var(--line-2); background: var(--storm); }
 .tab .n { margin-left: 6px; color: var(--marigold); }
+.tab .n.muted { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* list tables that become cards on a phone */
+@media (max-width: 760px) {
+  .table.stack-sm thead { display: none; }
+  .table.stack-sm, .table.stack-sm tbody, .table.stack-sm tr, .table.stack-sm td { display: block; width: 100%; }
+  .table.stack-sm tr { padding: 14px 16px; border-top: 1px solid var(--line); }
+  .table.stack-sm tr:first-child { border-top: 0; }
+  .table.stack-sm td { padding: 3px 0; border: 0; text-align: left; }
+  .table.stack-sm td[data-k]::before { content: attr(data-k) " "; color: var(--muted); }
 }
