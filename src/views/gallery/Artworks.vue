@@ -66,7 +66,7 @@ const filtered = computed(() => data.value?.results || []);
 .bar { margin-bottom: 16px; }
 .small-in { width: 240px; height: 34px; padding: 6px 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-@media (max-width: 760px) { .grid { grid-template-columns: 1fr 1fr; gap: 10px; } .small-in { width: 100%; } .bar form { flex: 1; } }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr 1fr; gap: 10px; } .small-in { width: 100%; } .bar form { flex: 1 1 100%; } .bar .spacer { display: none; } }
 .tile { text-decoration: none; overflow: hidden; transition: border-color .2s var(--ease); }
 .tile:hover { border-color: var(--line-2); }
 .well { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--night); padding: 12px; overflow: hidden; }

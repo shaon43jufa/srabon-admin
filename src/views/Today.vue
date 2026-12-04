@@ -68,6 +68,24 @@ onMounted(async () => {
       </RouterLink>
     </section>
 
+    <section v-if="data.store" class="stats">
+      <RouterLink to="/store/orders?tab=to_confirm" class="stat panel" :class="{ hot: data.store.to_confirm }">
+        <span class="label">Payments to check</span>
+        <span class="num">{{ data.store.to_confirm }}</span>
+        <span class="muted">buyers say they paid</span>
+      </RouterLink>
+      <RouterLink to="/store/orders?tab=to_ship" class="stat panel" :class="{ hot: data.store.to_ship }">
+        <span class="label">To ship</span>
+        <span class="num">{{ data.store.to_ship }}</span>
+        <span class="muted">paid prints and originals</span>
+      </RouterLink>
+      <RouterLink to="/store/orders?tab=pending" class="stat panel">
+        <span class="label">Awaiting payment</span>
+        <span class="num">{{ data.store.pending }}</span>
+        <span class="muted">{{ data.store.low_stock ? `${data.store.low_stock} ${data.store.low_stock === 1 ? "product is" : "products are"} low or sold out` : "orders not paid yet" }}</span>
+      </RouterLink>
+    </section>
+
     <section class="panel">
       <div class="row panel-pad bar">
         <span class="label">Needs you now</span>

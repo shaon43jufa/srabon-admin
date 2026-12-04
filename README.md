@@ -21,7 +21,7 @@ Emails print in the API's terminal instead of being sent, because there's no `EM
 
 ## Sections
 
-- **Today:** new briefs, briefs waiting on the client, and this week's count; gallery entries to review, proposals and live auctions
+- **Today:** new briefs, briefs waiting on the client, and this week's count; gallery entries to review, proposals and live auctions; store payments to check, orders to ship, orders awaiting payment
 - **Briefs:** filter, search (press `/`), read, set status and notes
   - Reply with Accept, Ask or Decline: the template fills in, you edit it, then send.
   - Sending takes two clicks, or Ctrl + Enter twice.
@@ -30,6 +30,11 @@ Emails print in the API's terminal instead of being sent, because there's no `EM
   - Auctions: prices (locked once people bid), times, approve proposals, add minutes, end now, cancel, the bid log with IPs
   - Artworks: upload (shown whole, never cropped), the collection and its order
   - Deleting a show or lot hides it and can be undone (Deleted tab)
+- **Store:**
+  - Orders: tabs for "Says paid" (check your account, then Mark paid), "To ship" (add tracking, Mark shipped), and the rest; cancel with a reason (stock goes back), mark refunded (ends download links)
+  - Products: kind, prices in dollars and taka, stock, the work's details or the download file (kept out of public reach), add-ons, pictures (first = cover), publish
+  - Store settings: taking orders on or off, shipping prices, days to pay, download link limits, ways to pay (instructions with `{total}` and `{number}`), categories
+  - The nav badges count payments to check plus orders to ship, and products low or sold out
 - **Content:** news posts, FAQ, and site settings (booking switch, banner, contact)
 - **Email:** templates (with a preview) and a log of every sent email
 - **System:** the audit log, and a link to Django admin

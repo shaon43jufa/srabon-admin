@@ -10,6 +10,7 @@ const router = useRouter();
 const menuOpen = ref(false);
 const newBriefs = ref(0);
 const gallery = ref({ proposals: 0, proposed_shows: 0, proposed_lots: 0, entries_to_review: 0 });
+const store = ref({ to_confirm: 0, to_ship: 0, low_stock: 0 });
 const djangoAdmin = `${import.meta.env.VITE_API_URL.replace(/\/$/, "")}/django-admin/`;
 
 const showShell = computed(() => session.isStaff && !route.meta.public);
@@ -20,6 +21,7 @@ async function refreshCounts() {
     const t = await api("/v1/admin/today/");
     newBriefs.value = t.briefs.new;
     gallery.value = t.gallery;
+    store.value = t.store;
   } catch {
     /* the page itself shows errors */
   }
@@ -40,6 +42,11 @@ const nav = [
     { to: "/gallery/exhibitions", label: "Exhibitions", badge: () => gallery.value.entries_to_review + gallery.value.proposed_shows },
     { to: "/gallery/auctions", label: "Auctions", badge: () => gallery.value.proposed_lots },
     { to: "/gallery/artworks", label: "Artworks" },
+  ] },
+  { group: "Store", items: [
+    { to: "/store/orders", label: "Orders", badge: () => store.value.to_confirm + store.value.to_ship },
+    { to: "/store/products", label: "Products", badge: () => store.value.low_stock },
+    { to: "/store/settings", label: "Store settings" },
   ] },
   { group: "Content", items: [
     { to: "/content/news", label: "News" },
@@ -65,7 +72,7 @@ function active(item) {
         <span class="word">Srabon</span>
         <span class="label">Admin</span>
         <button class="menu btn small" @click="menuOpen = !menuOpen">
-          {{ menuOpen ? "Close" : "Menu" }}<span v-if="(newBriefs || gallery.entries_to_review || gallery.proposals) && !menuOpen" class="dot" />
+          {{ menuOpen ? "Close" : "Menu" }}<span v-if="(newBriefs || gallery.entries_to_review || gallery.proposals || store.to_confirm || store.to_ship) && !menuOpen" class="dot" />
         </button>
       </div>
       <nav class="nav">

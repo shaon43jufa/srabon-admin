@@ -21,4 +21,10 @@ defineProps({ status: String, label: String });
 .live, .open_call, .judging { color: var(--rain); border-color: rgba(127, 166, 201, 0.5); }
 .showing, .approved { color: var(--night); background: var(--cream); border-color: var(--cream); }
 .past, .ended, .rejected, .cancelled, .deleted, .withdrawn, .draft { color: var(--muted); }
+/* store orders: marigold = your move, rain = on its way, filled = done */
+.says_paid, .to_ship { color: var(--marigold); border-color: rgba(255, 122, 31, 0.55); }
+.awaiting { color: var(--cream-2); }
+.paid, .shipped { color: var(--rain); border-color: rgba(127, 166, 201, 0.5); }
+.delivered { color: var(--night); background: var(--cream); border-color: var(--cream); }
+.refunded { color: var(--muted); }
 </style>
