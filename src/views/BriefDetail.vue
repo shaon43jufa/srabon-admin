@@ -164,6 +164,7 @@ function links(text) {
       <aside class="stack">
         <section class="panel panel-pad stack">
           <div class="row"><span class="label">Status</span><span class="spacer" /><StatusPill :status="brief.status" :label="brief.status_label" /></div>
+          <RouterLink v-if="brief.project_id" :to="`/projects/${brief.project_id}`" class="btn small primary">Open its project →</RouterLink>
           <select v-model="status" class="select">
             <option v-for="[v, l] in statuses" :key="v" :value="v">{{ l }}</option>
           </select>

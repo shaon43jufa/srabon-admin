@@ -38,7 +38,10 @@ async function logout() {
 
 const nav = [
   { group: null, items: [{ to: "/", label: "Today", exact: true }] },
-  { group: "Studio", items: [{ to: "/briefs", label: "Briefs", badge: () => newBriefs.value }] },
+  { group: "Studio", items: [
+    { to: "/briefs", label: "Briefs", badge: () => newBriefs.value },
+    { to: "/projects", label: "Projects" },
+  ] },
   { group: "Gallery", items: [
     { to: "/gallery/exhibitions", label: "Exhibitions", badge: () => gallery.value.entries_to_review + gallery.value.proposed_shows },
     { to: "/gallery/auctions", label: "Auctions", badge: () => gallery.value.proposed_lots },

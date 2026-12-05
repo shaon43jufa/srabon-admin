@@ -50,6 +50,26 @@ onMounted(async () => {
       </div>
     </section>
 
+    <section v-if="data.projects" class="stats">
+      <RouterLink to="/projects" class="stat panel">
+        <span class="label">Projects</span>
+        <span class="num">{{ data.projects.active }}</span>
+        <span class="muted">in progress</span>
+      </RouterLink>
+      <RouterLink :to="data.projects.due_this_week[0] ? `/projects/${data.projects.due_this_week[0].id}` : '/projects'" class="stat panel"
+        :class="{ hot: data.projects.due_this_week.length }">
+        <span class="label">Due this week</span>
+        <span class="num">{{ data.projects.due_this_week.length }}</span>
+        <span class="muted">{{ data.projects.due_this_week.map((p) => p.title.split(" · ")[0]).join(", ") || "nothing due" }}</span>
+      </RouterLink>
+      <RouterLink :to="data.projects.new_files[0] ? `/projects/${data.projects.new_files[0].project_id}` : '/projects'" class="stat panel"
+        :class="{ hot: data.projects.new_files.length }">
+        <span class="label">Files arrived</span>
+        <span class="num">{{ data.projects.new_files_count }}</span>
+        <span class="muted">{{ data.projects.new_files[0] ? `${data.projects.new_files[0].name} → ${data.projects.new_files[0].project.split(" · ")[0]}` : "in the last 2 days" }}</span>
+      </RouterLink>
+    </section>
+
     <section v-if="data.gallery" class="stats gallery">
       <RouterLink to="/gallery/exhibitions" class="stat panel" :class="{ hot: data.gallery.entries_to_review }">
         <span class="label">Entries to review</span>
