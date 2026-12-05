@@ -3,6 +3,7 @@ import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "./api.js";
 import { useSession } from "./session.js";
+import Boat from "./components/Boat.vue";
 
 const session = useSession();
 const route = useRoute();
@@ -69,7 +70,7 @@ function active(item) {
   <div v-if="showShell" class="shell" :class="{ open: menuOpen }">
     <aside class="side">
       <div class="brand">
-        <span class="word">Srabon</span>
+        <RouterLink to="/" class="home" aria-label="Today"><Boat class="mark" hover /><span class="word">Srabon</span></RouterLink>
         <span class="label">Admin</span>
         <button class="menu btn small" @click="menuOpen = !menuOpen">
           {{ menuOpen ? "Close" : "Menu" }}<span v-if="(newBriefs || gallery.entries_to_review || gallery.proposals || store.to_confirm || store.to_ship) && !menuOpen" class="dot" />
@@ -106,6 +107,8 @@ function active(item) {
   border-right: 1px solid var(--line); padding: 22px 16px; background: var(--night);
 }
 .brand { display: flex; align-items: baseline; gap: 10px; padding: 0 10px 22px; }
+.home { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--cream); }
+.mark { width: 34px; height: 34px; align-self: flex-end; margin-bottom: -2px; }
 .word { font: 400 26px/1 var(--serif); font-style: italic; }
 .menu { display: none; margin-left: auto; }
 .nav { flex: 1; overflow-y: auto; }

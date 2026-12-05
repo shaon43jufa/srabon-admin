@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useSession } from "../session.js";
+import Boat from "../components/Boat.vue";
 
 const session = useSession();
 const route = useRoute();
@@ -34,6 +35,7 @@ async function submit() {
   <div class="wrap">
     <form class="card stack" @submit.prevent="submit">
       <div>
+        <Boat cut="full" motion="drop" class="boat" />
         <div class="label">Studio Srabon · Admin</div>
         <h1 class="title">Good to see you<em>.</em></h1>
       </div>
@@ -58,5 +60,6 @@ async function submit() {
 }
 .card { width: min(380px, 100%); --gap: 18px; }
 .card .title { margin-top: 12px; font-size: 40px; }
+.boat { width: 84px; height: 84px; margin: 0 0 14px -10px; }
 .card .btn { width: 100%; justify-content: center; height: 40px; }
 </style>
