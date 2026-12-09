@@ -4,14 +4,16 @@ The private admin panel for Studio Srabon, served at **admin.studiosrabon.com**.
 
 ## Run it on the PC (works offline)
 
+Quickest: double-click `websites\start-sites.bat`, tick **Admin panel** (the API comes with it) and press Start. Or by hand:
+
 1. **Start the API:**
    ```
-   cd "F:\My Codebase\whoami\srabon-api"
+   cd "F:\My Codebase\whoami\websites\srabon-api"
    .venv\Scripts\python manage.py runserver
    ```
 2. **Start the panel** in a second terminal:
    ```
-   cd "F:\My Codebase\whoami\srabon-admin"
+   cd "F:\My Codebase\whoami\websites\srabon-admin"
    npm run dev            # http://localhost:5173
    ```
 3. **Log in** as `shaon`, with the password from `DEV_STAFF_PASSWORD` in `srabon-api\.env`.
